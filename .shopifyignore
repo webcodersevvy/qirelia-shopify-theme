@@ -2,4 +2,5 @@
 .gitignore
 .theme-check.yml
 node_modules/
+docs/
 *.md
