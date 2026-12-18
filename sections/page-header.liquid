@@ -1,18 +1,15 @@
 {%- liquid
   assign heading_text = section.settings.heading | default: page.title
-  assign pad_bottom = '48px'
+  assign header_class = 'color-' | append: section.settings.color_scheme | append: ' q-color-scheme q-page-header'
   if section.settings.show_hero_image
-    assign pad_bottom = '80px'
+    assign header_class = header_class | append: ' q-page-header--hero'
   endif
 -%}
 
-<section
-  class="color-{{ section.settings.color_scheme }} q-color-scheme q-section"
-  style="padding-top: var(--q-section-py); padding-bottom: {{ pad_bottom }};"
->
-  <div class="q-container" style="display: flex; flex-direction: column; gap: 32px;">
+<section class="{{ header_class }}">
+  <div class="q-container q-page-header__inner">
     {%- if section.settings.show_hero_image -%}
-      <div class="q-collection-hero__media" style="height: clamp(320px, 36vw, 520px);">
+      <div class="q-page-header__media">
         {%- assign hero_alt = section.settings.image.alt | default: heading_text -%}
         {% render 'media-image',
           image: section.settings.image,
@@ -26,7 +23,7 @@
       </div>
     {%- endif -%}
 
-    <div style="max-width: 780px; display: flex; flex-direction: column; gap: 12px;">
+    <div class="q-page-header__copy">
       {%- if section.settings.eyebrow != blank -%}
         <p class="q-mono-spec" style="margin: 0;">{{ section.settings.eyebrow }}</p>
       {%- endif -%}
@@ -37,7 +34,7 @@
     </div>
 
     {%- if section.settings.show_bottom_divider -%}
-      <hr class="q-hairline" style="margin-top: 12px;">
+      <hr class="q-hairline">
     {%- endif -%}
   </div>
 </section>

@@ -18,7 +18,7 @@
 <section class="color-{{ section.settings.color_scheme }} q-color-scheme">
   {%- if is_shop_all -%}
     <div class="q-shop-header-band">
-      <div class="q-container--rail q-shop-header__inner">
+      <div class="q-container q-shop-header__inner">
         <div style="max-width: 720px; display: flex; flex-direction: column; gap: 12px;">
           <p class="q-mono-spec" style="margin: 0;">
             {{ section.settings.shop_eyebrow | default: 'COMPLETE OLFACTORY ARCHIVE' }} · {{ 'collections.general.compositions_count' | t: count: count_padded }}
@@ -53,10 +53,10 @@
     </div>
 
     <div class="q-collection-catalogue-band">
-      <div class="q-container--rail">
+      <div class="q-container">
         {%- paginate collection.products by section.settings.products_per_page -%}
           {%- if collection.products_count > 0 -%}
-            <div class="q-grid-3">
+            <div class="q-grid-3 q-grid-3--shop">
               {%- for prod in collection.products -%}
                 {% render 'fragrance-card', product: prod, card_style: 'shop' %}
               {%- endfor -%}
@@ -111,7 +111,7 @@
           %}
         </div>
 
-        <div class="q-campaign__details" style="margin-top: 0;">
+        <div class="q-collection-intro">
           <div class="q-campaign__copy">
             {%- if col_eyebrow != blank -%}
               <p
@@ -129,15 +129,13 @@
             {%- endif -%}
           </div>
 
-          <div class="q-campaign__action">
-            <span class="q-mono-spec" style="color: var(--q-dark-01);">
-              {%- if col_spec != blank -%}
-                {{ col_spec }}
-              {%- else -%}
-                {{ 'collections.general.compositions_count' | t: count: count_padded }}
-              {%- endif -%}
-            </span>
-          </div>
+          <span class="q-mono-spec" style="color: var(--q-dark-01);">
+            {%- if col_spec != blank -%}
+              {{ col_spec }}
+            {%- else -%}
+              {{ 'collections.general.compositions_count' | t: count: count_padded }}
+            {%- endif -%}
+          </span>
         </div>
       </div>
     </div>

@@ -38,7 +38,7 @@
 
   /* Mobile-First Layout & Spacing Tokens */
   --q-container-max: 1344px;
-  --q-container-rail: 1344px;
+  --q-container-rail: 1328px;
   --q-gutter: 16px;
   --q-gutter-rail: 16px;
   --q-section-py: 48px;

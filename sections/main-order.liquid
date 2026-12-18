@@ -4,7 +4,7 @@
 -%}
 
 <section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-block: var(--q-section-py);">
-  <div class="q-container" style="display: flex; flex-direction: column; gap: 36px;">
+  <div class="q-container" style="display: flex; flex-direction: column; gap: 48px;">
     <a href="{{ routes.account_url }}" class="q-mono-spec q-link-footer" style="align-self: flex-start;">
       {{ 'customer.order.back' | t }}
     </a>
@@ -102,8 +102,8 @@
       </div>
     </div>
 
-    <div class="q-account-strip">
-      <p class="q-body-sm" style="margin: 0; max-width: 680px;">{{ 'customer.order.assistance_copy' | t }}</p>
+    <div class="q-account-strip q-account-strip--order">
+      <p class="q-body-sm q-account-card__copy" style="max-width: 680px;">{{ 'customer.order.assistance_copy' | t }}</p>
       <a href="{{ contact_page.url | default: routes.root_url }}" class="q-btn q-btn--secondary">
         {{ 'customer.order.assistance_cta' | t }}
       </a>

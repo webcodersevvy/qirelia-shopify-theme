@@ -108,7 +108,7 @@
         "columns": "3",
         "card_gap": "compact",
         "padding_top": 0,
-        "padding_bottom": 96
+        "padding_bottom": 80
       }
     }
   },

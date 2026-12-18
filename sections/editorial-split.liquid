@@ -9,8 +9,10 @@
   endif
 
   assign split_class = 'q-editorial-split'
-  if section.settings.media_scale == 'sister'
-    assign split_class = split_class | append: ' q-editorial-split--gap-48'
+  if section.settings.media_scale == 'craft'
+    assign split_class = split_class | append: ' q-editorial-split--craft'
+  elsif section.settings.media_scale == 'sister'
+    assign split_class = split_class | append: ' q-editorial-split--sister q-editorial-split--gap-48'
   endif
 
   assign media_class = 'q-editorial-split__media'

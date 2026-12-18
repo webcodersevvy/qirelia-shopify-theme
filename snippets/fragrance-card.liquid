@@ -69,11 +69,15 @@
         </div>
 
         {%- if style_mod == 'catalogue' -%}
-          {%- if show_sensory_lead and sensory_lead != blank -%}
-            <p class="q-body" style="margin: 0; color: var(--q-dark-03);">{{ sensory_lead }}</p>
-          {%- endif -%}
-          {%- if formats_meta != blank -%}
-            <p class="q-mono-spec" style="margin: 0;">{{ formats_meta }}</p>
+          {%- if show_sensory_lead and sensory_lead != blank or formats_meta != blank -%}
+            <div class="q-card__submeta">
+              {%- if show_sensory_lead and sensory_lead != blank -%}
+                <p class="q-body" style="margin: 0; color: var(--q-dark-03);">{{ sensory_lead }}</p>
+              {%- endif -%}
+              {%- if formats_meta != blank -%}
+                <p class="q-mono-spec" style="margin: 0;">{{ formats_meta }}</p>
+              {%- endif -%}
+            </div>
           {%- endif -%}
         {%- elsif short_meta != blank -%}
           <p class="q-mono-spec" style="margin: 0;">{{ short_meta }}</p>

@@ -8,15 +8,17 @@
 <section class="{{ band_class }}" style="background-color: var(--q-bg, var(--q-light-02));">
   <div class="q-container">
     <div class="q-newsletter__wrap">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="q-mono-spec" style="margin: 0;">{{ section.settings.eyebrow }}</p>
-      {%- endif -%}
-      {%- if section.settings.heading != blank -%}
-        <h2 class="q-h2">{{ section.settings.heading }}</h2>
-      {%- endif -%}
-      {%- if section.settings.subtext != blank -%}
-        <p class="q-body" style="margin: 0;">{{ section.settings.subtext }}</p>
-      {%- endif -%}
+      <div class="q-newsletter__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="q-mono-spec" style="margin: 0;">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="q-h2">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtext != blank -%}
+          <p class="q-body" style="margin: 0;">{{ section.settings.subtext }}</p>
+        {%- endif -%}
+      </div>
 
       {%- assign newsletter_form_id = 'QireliaNewsletter-' | append: section.id -%}
       {%- form 'customer', id: newsletter_form_id, class: 'q-newsletter__form' -%}

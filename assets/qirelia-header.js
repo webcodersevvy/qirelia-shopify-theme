@@ -14,6 +14,7 @@
       this.bagTriggers = [...this.querySelectorAll('[data-bag-trigger]')];
       this.bagDrawer = this.querySelector('[data-drawer="bag"]');
       this.menuTrigger = this.querySelector('[data-menu-trigger]');
+      this.menuLabel = this.querySelector('[data-menu-label]');
       this.mobileDrawer = this.querySelector('[data-drawer="mobile"]');
       this.backdrop = this.querySelector('[data-backdrop]');
       this.activeDrawer = null;
@@ -166,7 +167,13 @@
       if (this.backdrop) this.backdrop.classList.add('is-visible');
       if (this.megaBtn) this.megaBtn.setAttribute('aria-expanded', String(name === 'mega'));
       if (this.menuTrigger) {
-        this.menuTrigger.setAttribute('aria-expanded', String(name === 'mobile' || name === 'mega'));
+        const isMenuOpen = name === 'mobile' || name === 'mega';
+        this.menuTrigger.setAttribute('aria-expanded', String(isMenuOpen));
+        if (this.menuLabel) {
+          this.menuLabel.textContent = isMenuOpen
+            ? this.menuLabel.dataset.closeLabel || 'CLOSE'
+            : this.menuLabel.dataset.openLabel || 'MENU';
+        }
       }
       this.bagTriggers.forEach((b) => b.setAttribute('aria-expanded', String(name === 'bag')));
 
@@ -191,7 +198,12 @@
 
       if (this.backdrop) this.backdrop.classList.remove('is-visible');
       if (this.megaBtn) this.megaBtn.setAttribute('aria-expanded', 'false');
-      if (this.menuTrigger) this.menuTrigger.setAttribute('aria-expanded', 'false');
+      if (this.menuTrigger) {
+        this.menuTrigger.setAttribute('aria-expanded', 'false');
+        if (this.menuLabel) {
+          this.menuLabel.textContent = this.menuLabel.dataset.openLabel || 'MENU';
+        }
+      }
       this.bagTriggers.forEach((b) => b.setAttribute('aria-expanded', 'false'));
       document.body.classList.remove('q-scroll-locked');
 

@@ -45,7 +45,12 @@
             <span class="q-header__hamburger-line q-header__hamburger-line--top"></span>
             <span class="q-header__hamburger-line q-header__hamburger-line--bottom"></span>
           </span>
-          <span class="q-header__menu-label">{{ 'header.menu_label' | t }}</span>
+          <span
+            class="q-header__menu-label"
+            data-menu-label
+            data-open-label="{{ 'header.menu_label' | t }}"
+            data-close-label="{{ 'header.close_label' | t }}"
+          >{{ 'header.menu_label' | t }}</span>
         </button>
 
         {%- if primary_menu != blank and primary_menu.links.size > 0 -%}
@@ -187,25 +192,7 @@
             </div>
 
             {%- for child_link in mega_link.links -%}
-              {%- liquid
-                assign row_index = forloop.index | prepend: '0' | slice: -2, 2
-                assign row_key = child_link.handle | default: forloop.index
-                assign col_obj = blank
-                if child_link.type == 'collection_link'
-                  assign col_obj = child_link.object
-                elsif child_link.url == routes.all_products_collection_url
-                  assign col_obj = collections['all']
-                endif
-
-                assign row_spec = ''
-                if col_obj != blank
-                  assign row_spec = col_obj.metafields.qirelia.mega_spec.value
-                  if row_spec == blank
-                    assign count_padded = col_obj.products_count | prepend: '0' | slice: -2, 2
-                    assign row_spec = 'collections.general.compositions_count' | t: count: count_padded
-                  endif
-                endif
-              -%}
+              {%- assign row_key = child_link.handle | default: forloop.index -%}
               <a
                 href="{{ child_link.url }}"
                 class="q-mega__row{% if forloop.first %} is-active{% endif %}"
@@ -214,14 +201,8 @@
                 <div class="q-mega__row-left">
                   <span class="q-mega__index-group">
                     <span class="q-mega__amber-bar" aria-hidden="true"></span>
-                    <span class="q-mega__index">{{ row_index }}</span>
                   </span>
-                  <div>
-                    <div class="q-mega__title">{{ child_link.title }}</div>
-                    {%- if row_spec != blank -%}
-                      <div class="q-mono-spec q-mega__specs">{{ row_spec }}</div>
-                    {%- endif -%}
-                  </div>
+                  <div class="q-mega__title">{{ child_link.title }}</div>
                 </div>
                 <span class="q-mega__arrow" aria-hidden="true">→</span>
               </a>
@@ -290,7 +271,7 @@
                 class="q-mega__caption-row{% if forloop.first %} is-active{% endif %}"
                 data-mega-caption="{{ row_key }}"
               >
-                <span class="q-mono-spec" style="color: var(--q-dark-03);">{{ caption_text }}</span>
+                <span class="q-mono-spec q-mega__caption-text">{{ caption_text }}</span>
                 <a href="{{ child_link.url }}" class="q-ui-label q-link-editorial">{{ 'header.mega.explore_collection' | t }}</a>
               </div>
             {%- endfor -%}
@@ -303,7 +284,7 @@
   <!-- Minimalist Bag Drawer -->
   <div
     id="QireliaBagDrawer"
-    class="q-drawer q-section--rail"
+    class="q-drawer q-bag-drawer"
     data-drawer="bag"
     role="dialog"
     aria-modal="true"
@@ -322,7 +303,7 @@
   <!-- Editorial Mobile / Tablet Drawer -->
   <div
     id="QireliaMobileDrawer"
-    class="q-drawer q-section--rail"
+    class="q-drawer q-mobile-drawer"
     data-drawer="mobile"
     role="region"
     aria-hidden="true"

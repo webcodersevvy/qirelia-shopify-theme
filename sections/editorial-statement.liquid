@@ -17,6 +17,26 @@
           <p class="q-body-lg" style="margin: 0; max-width: 600px;">{{ section.settings.body }}</p>
         {%- endif -%}
       </div>
+    {%- elsif section.settings.layout_variant == 'story' -%}
+      <div class="q-statement-split q-statement-split--story">
+        <div class="q-statement-split__label">
+          <p class="q-mono-spec" style="margin: 0; color: var(--q-dark-01);">
+            {{ section.settings.eyebrow }}
+          </p>
+        </div>
+
+        <div class="q-statement-split__body">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="q-h2" style="white-space: pre-line;">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.body != blank -%}
+            <p class="q-body-lg" style="margin: 0;">{{ section.settings.body }}</p>
+          {%- endif -%}
+          {%- if section.settings.extra_body != blank -%}
+            <p class="q-body" style="margin: 0;">{{ section.settings.extra_body }}</p>
+          {%- endif -%}
+        </div>
+      </div>
     {%- else -%}
       <div class="q-statement-split">
         <div class="q-statement-split__label">
@@ -26,15 +46,17 @@
         </div>
 
         <div class="q-statement-split__body">
-          {%- if section.settings.heading != blank -%}
-            <h2 class="q-h1" style="white-space: pre-line;">{{ section.settings.heading }}</h2>
-          {%- endif -%}
-          {%- if section.settings.body != blank -%}
-            <p class="q-body-lg" style="margin: 0; max-width: 620px;">{{ section.settings.body }}</p>
-          {%- endif -%}
-          {%- if section.settings.extra_body != blank -%}
-            <p class="q-body" style="margin: 0; max-width: 620px;">{{ section.settings.extra_body }}</p>
-          {%- endif -%}
+          <div class="q-statement-split__copy">
+            {%- if section.settings.heading != blank -%}
+              <h2 class="q-h1" style="white-space: pre-line;">{{ section.settings.heading }}</h2>
+            {%- endif -%}
+            {%- if section.settings.body != blank -%}
+              <p class="q-body-lg" style="margin: 0; max-width: 620px;">{{ section.settings.body }}</p>
+            {%- endif -%}
+            {%- if section.settings.extra_body != blank -%}
+              <p class="q-body" style="margin: 0; max-width: 620px;">{{ section.settings.extra_body }}</p>
+            {%- endif -%}
+          </div>
           {%- if section.settings.link_label != blank -%}
             <a href="{{ link_target }}" class="q-ui-label q-link-editorial">
               {{ section.settings.link_label }}
@@ -56,6 +78,7 @@
       "label": "Layout style",
       "options": [
         { "value": "split", "label": "Left label / right statement" },
+        { "value": "story", "label": "Left label / stacked story (H2)" },
         { "value": "centered", "label": "Centered statement" }
       ],
       "default": "split"
@@ -65,7 +88,7 @@
       "id": "eyebrow",
       "label": "Left label",
       "default": "THE QIRÉLIA PERSPECTIVE",
-      "visible_if": "{{ section.settings.layout_variant == 'split' }}"
+      "visible_if": "{{ section.settings.layout_variant != 'centered' }}"
     },
     {
       "type": "textarea",
@@ -83,7 +106,7 @@
       "type": "textarea",
       "id": "extra_body",
       "label": "Secondary paragraph (optional)",
-      "visible_if": "{{ section.settings.layout_variant == 'split' }}"
+      "visible_if": "{{ section.settings.layout_variant != 'centered' }}"
     },
     {
       "type": "text",

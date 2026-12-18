@@ -3,7 +3,7 @@
 -%}
 
 <section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-block: var(--q-section-py);">
-  <div class="q-container" style="display: flex; flex-direction: column; gap: 36px;">
+  <div class="q-container" style="display: flex; flex-direction: column; gap: 48px;">
     <nav class="q-stepper" aria-label="{{ 'cart.page.title' | t }}">
       <span class="q-mono-spec" style="color: var(--q-dark-01);" aria-current="step">{{ 'cart.stepper.bag' | t }}</span>
       <span class="q-mono-spec" aria-hidden="true">—</span>
@@ -12,8 +12,8 @@
       <span class="q-mono-spec" style="color: var(--q-dark-05);">{{ 'cart.stepper.payment' | t }}</span>
     </nav>
 
-    <div class="q-band-head" style="margin-bottom: 0;">
-      <div style="display: flex; flex-direction: column; gap: 8px;">
+    <div class="q-cart-header">
+      <div class="q-cart-header__title">
         <p class="q-mono-spec" style="margin: 0;">
           {{ 'cart.page.selection_label' | t: count: cart.item_count }}
         </p>
@@ -40,7 +40,7 @@
         </div>
       {%- else -%}
         <form action="{{ routes.cart_url }}" method="post" id="QireliaCartForm">
-          <div class="q-split-main">
+          <div class="q-split-main q-split-main--cart">
             <div class="q-split-main__left">
               {%- for item in cart.items -%}
                 <div class="q-cart-item">
@@ -57,7 +57,7 @@
                             {{ item.product.metafields.qirelia.collection_label.value }}
                           </p>
                         {%- endif -%}
-                        <a href="{{ item.url }}" class="q-h3" style="text-decoration: none;">
+                        <a href="{{ item.url }}" class="q-cart-item__title">
                           {{ item.product.title }}
                         </a>
                         {%- unless item.product.has_only_default_variant -%}
@@ -153,13 +153,13 @@
               {%- endif -%}
             </div>
 
-            <aside class="q-split-main__right" aria-label="{{ 'cart.page.summary_heading' | t }}">
-              <p class="q-mono-spec" style="margin: 0; color: var(--q-dark-01);">
-                {{ 'cart.page.summary_heading' | t }}
-              </p>
-              <hr class="q-hairline">
+            <aside class="q-split-main__right q-split-main__right--cart" aria-label="{{ 'cart.page.summary_heading' | t }}">
+              <div class="q-cart-summary__rows">
+                <p class="q-mono-spec" style="margin: 0; color: var(--q-dark-01);">
+                  {{ 'cart.page.summary_heading' | t }}
+                </p>
+                <hr class="q-hairline">
 
-              <div style="display: flex; flex-direction: column; gap: 12px;">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
                   <span class="q-body-sm">{{ 'cart.page.subtotal' | t: count: cart.item_count }}</span>
                   <span class="q-body-sm q-tnum" style="color: var(--q-dark-01); font-weight: 500;">
@@ -180,26 +180,26 @@
 
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
                   <span class="q-body-sm">{{ 'cart.page.shipping_label' | t }}</span>
-                  <span class="q-mono-spec">{{ 'cart.page.shipping_value' | t }}</span>
+                  <span class="q-body-sm" style="color: var(--q-dark-01);">{{ 'cart.page.shipping_value' | t }}</span>
                 </div>
 
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
                   <span class="q-body-sm">{{ 'cart.page.taxes_label' | t }}</span>
-                  <span class="q-mono-spec">{{ 'cart.page.taxes_value' | t }}</span>
+                  <span class="q-body-sm" style="color: var(--q-dark-01);">{{ 'cart.page.taxes_value' | t }}</span>
+                </div>
+
+                <hr class="q-hairline">
+
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+                  <span class="q-mono-spec" style="color: var(--q-dark-01);">{{ 'cart.page.estimated_total' | t }}</span>
+                  <span class="q-cart-summary__total q-tnum">
+                    {{ cart.total_price | money_without_trailing_zeros }}
+                    {% if settings.show_currency_code %}{{ cart.currency.iso_code }}{% endif %}
+                  </span>
                 </div>
               </div>
 
-              <hr class="q-hairline">
-
-              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px;">
-                <span class="q-mono-spec" style="color: var(--q-dark-01);">{{ 'cart.page.estimated_total' | t }}</span>
-                <span class="q-h2 q-tnum">
-                  {{ cart.total_price | money_without_trailing_zeros }}
-                  {% if settings.show_currency_code %}{{ cart.currency.iso_code }}{% endif %}
-                </span>
-              </div>
-
-              <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="q-cart-summary__actions">
                 <button type="submit" name="checkout" class="q-btn q-btn--primary q-btn--full">
                   {{ 'cart.page.checkout' | t }}
                 </button>
@@ -215,7 +215,7 @@
                 </button>
               </div>
 
-              <p class="q-body-sm" style="margin: 0; font-size: 12px;">
+              <p class="q-body-sm q-cart-summary__policy">
                 {{ 'cart.page.policy_note' | t }}
               </p>
             </aside>

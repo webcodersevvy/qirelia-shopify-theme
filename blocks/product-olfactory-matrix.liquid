@@ -10,19 +10,19 @@
     {%- if top_notes != blank -%}
       <div class="q-olfactory-row">
         <span class="q-mono-spec q-olfactory-row__label">{{ 'products.product.olfactory_top' | t }}</span>
-        <span class="q-body" style="color: var(--q-dark-01);">{{ top_notes }}</span>
+        <span class="q-body q-olfactory-row__value">{{ top_notes }}</span>
       </div>
     {%- endif -%}
     {%- if heart_notes != blank -%}
       <div class="q-olfactory-row">
         <span class="q-mono-spec q-olfactory-row__label">{{ 'products.product.olfactory_heart' | t }}</span>
-        <span class="q-body" style="color: var(--q-dark-01);">{{ heart_notes }}</span>
+        <span class="q-body q-olfactory-row__value">{{ heart_notes }}</span>
       </div>
     {%- endif -%}
     {%- if base_notes != blank -%}
       <div class="q-olfactory-row">
         <span class="q-mono-spec q-olfactory-row__label">{{ 'products.product.olfactory_base' | t }}</span>
-        <span class="q-body" style="color: var(--q-dark-01);">{{ base_notes }}</span>
+        <span class="q-body q-olfactory-row__value">{{ base_notes }}</span>
       </div>
     {%- endif -%}
   </div>

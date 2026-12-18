@@ -5,8 +5,8 @@
 
 <section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-block: var(--q-section-py);">
   <div class="q-container">
-    <div class="q-contact-split">
-      <div class="q-form-panel">
+    <div class="q-contact-split q-contact-split--register">
+      <div class="q-form-panel q-form-panel--register">
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <p class="q-mono-spec" style="margin: 0; color: var(--q-neutral-03);">{{ 'customer.register.eyebrow' | t }}</p>
           <h1 class="q-h1">{{ 'customer.register.title' | t }}</h1>
@@ -80,9 +80,9 @@
           </div>
 
           <input type="hidden" name="customer[accepts_marketing]" value="">
-          <label style="display: inline-flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+          <label style="display: inline-flex; align-items: flex-start; gap: 12px; cursor: pointer;">
             <input type="checkbox" name="customer[accepts_marketing]" value="true" checked style="margin-top: 3px;">
-            <span class="q-body-sm" style="margin: 0;">{{ 'customer.register.marketing_opt_in' | t }}</span>
+            <span class="q-body-sm" style="margin: 0; text-align: justify;">{{ 'customer.register.marketing_opt_in' | t }}</span>
           </label>
 
           <button type="submit" class="q-btn q-btn--primary q-btn--full">
@@ -104,7 +104,7 @@
         </a>
       </div>
 
-      <aside class="q-contact-directory" aria-label="{{ section.settings.privileges_heading }}">
+      <aside class="q-contact-directory q-contact-directory--register" aria-label="{{ section.settings.privileges_heading }}">
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <p class="q-mono-spec" style="margin: 0; color: var(--q-neutral-03);">{{ section.settings.privileges_eyebrow }}</p>
           <h2 class="q-h2">{{ section.settings.privileges_heading }}</h2>
@@ -115,7 +115,7 @@
         {%- for block in section.blocks -%}
           <div style="display: flex; flex-direction: column; gap: 6px;" {{ block.shopify_attributes }}>
             <p class="q-mono-spec" style="margin: 0; color: var(--q-dark-01);">{{ block.settings.title }}</p>
-            <p class="q-body-sm" style="margin: 0;">{{ block.settings.body }}</p>
+            <p class="q-body-sm q-contact-directory__desc">{{ block.settings.body }}</p>
           </div>
           {%- unless forloop.last -%}
             <hr class="q-hairline">

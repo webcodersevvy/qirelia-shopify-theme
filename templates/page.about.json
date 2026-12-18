@@ -14,7 +14,7 @@
     "statement": {
       "type": "editorial-statement",
       "settings": {
-        "layout_variant": "split",
+        "layout_variant": "story",
         "eyebrow": "01 / THE HOUSE",
         "heading": "PRESENCE, WITHOUT NOISE.",
         "body": "QIRÉLIA approaches perfume as spatial design. Every formula begins with structure—balancing crisp top lift against quiet, tenacious base materials so each composition unfolds slowly across the day rather than announcing itself all at once.",
@@ -72,8 +72,8 @@
         "eyebrow": "02 / FOUR HOUSE PRINCIPLES",
         "columns": "2",
         "card_gap": "editorial",
-        "padding_top": 96,
-        "padding_bottom": 96
+        "padding_top": 80,
+        "padding_bottom": 80
       }
     },
     "craft": {

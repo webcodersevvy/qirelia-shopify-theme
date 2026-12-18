@@ -39,7 +39,7 @@
           </p>
         {%- endif -%}
         {%- if section.settings.description != blank or shop.description != blank -%}
-          <p class="q-body-sm" style="margin: 0; max-width: 360px;">
+          <p class="q-body-sm q-footer__summary">
             {{ section.settings.description | default: shop.description }}
           </p>
         {%- endif -%}

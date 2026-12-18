@@ -1,17 +1,17 @@
 <section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-block: var(--q-section-py);">
-  <div class="q-container" style="display: flex; flex-direction: column; gap: 36px;">
-    <div class="q-shop-header__inner" style="align-items: flex-end;">
-      <div style="display: flex; flex-direction: column; gap: 8px;">
+  <div class="q-container" style="display: flex; flex-direction: column; gap: 48px;">
+    <div class="q-account-header">
+      <div style="display: flex; flex-direction: column; gap: 20px;">
         <p class="q-mono-spec" style="margin: 0; color: var(--q-neutral-03);">{{ 'customer.account.eyebrow' | t }}</p>
         <h1 class="q-display-xl">{{ 'customer.account.title' | t }}</h1>
         {%- if customer.name != blank or customer.email != blank -%}
-          <p class="q-mono-spec" style="margin: 4px 0 0; color: var(--q-dark-01);">
+          <p class="q-mono-spec" style="margin: 0; color: var(--q-dark-01);">
             {{ customer.name }}{% if customer.name != blank and customer.email != blank %} · {% endif %}{{ customer.email }}
           </p>
         {%- endif -%}
       </div>
 
-      <nav class="q-shop-jump-links" aria-label="{{ 'customer.account.title' | t }}">
+      <nav class="q-account-nav" aria-label="{{ 'customer.account.title' | t }}">
         <a href="#orders" class="q-mono-spec q-link-footer">{{ 'customer.account.orders_nav' | t }}</a>
         <a href="{{ routes.account_addresses_url }}" class="q-mono-spec q-link-footer">{{ 'customer.account.addresses_nav' | t }}</a>
         <a href="{{ routes.account_logout_url }}" class="q-mono-spec q-link-editorial">{{ 'customer.account.sign_out' | t }}</a>
@@ -20,59 +20,75 @@
 
     <hr class="q-hairline">
 
-    <div class="q-principles-grid q-principles-grid--3">
-      <div class="q-principle-card q-account-card--highlight">
-        <p class="q-mono-spec" style="margin: 0; color: var(--q-dark-01);">
-          {{ 'customer.account.active_dispatch_label' | t }}
-        </p>
-        {%- if customer.orders.size > 0 -%}
-          {%- assign latest_order = customer.orders.first -%}
-          <h2 class="q-h3">{{ 'customer.account.order_title' | t: name: latest_order.name }}</h2>
-          <div>
-            <span class="q-status-pill {% if latest_order.fulfillment_status == 'fulfilled' %}q-status-pill--delivered{% endif %}">
-              {{ latest_order.fulfillment_status_label }}
-            </span>
-          </div>
-          <p class="q-body-sm" style="margin: 0;">
-            {{ latest_order.created_at | time_tag: format: 'date' }} · {{ latest_order.total_net_amount | money_without_trailing_zeros }}
+    <div class="q-account-grid">
+      <div class="q-account-card q-account-card--highlight">
+        <div class="q-account-card__top">
+          <p class="q-mono-spec" style="margin: 0; color: var(--q-neutral-03);">
+            {{ 'customer.account.active_dispatch_label' | t }}
           </p>
-          <a href="{{ latest_order.customer_url }}" class="q-mono-spec q-link-editorial" style="margin-top: auto;">
-            {{ 'customer.account.view_all_orders' | t }}
-          </a>
-        {%- else -%}
-          <p class="q-body-sm" style="margin: 0;">{{ 'customer.account.no_orders' | t }}</p>
-          <a href="{{ routes.collections_url }}" class="q-mono-spec q-link-editorial" style="margin-top: auto;">
+          {%- if customer.orders.size > 0 -%}
+            {%- assign latest_order = customer.orders.first -%}
+            <h2 class="q-h3">{{ 'customer.account.order_title' | t: name: latest_order.name }}</h2>
+            <p class="q-body-sm q-account-card__copy">
+              {{ latest_order.created_at | time_tag: format: 'date' }}
+            </p>
+          {%- else -%}
+            <p class="q-body-sm q-account-card__copy">{{ 'customer.account.no_orders' | t }}</p>
+          {%- endif -%}
+        </div>
+
+        <div class="q-account-card__bottom">
+          {%- if customer.orders.size > 0 -%}
+            <span class="q-mono-spec {% if latest_order.fulfillment_status == 'fulfilled' %}q-status-pill--delivered{% endif %}"{% unless latest_order.fulfillment_status == 'fulfilled' %} style="color: var(--q-dark-01);"{% endunless %}>
+              {{ latest_order.fulfillment_status_label }} · {{ latest_order.total_net_amount | money_without_trailing_zeros }}
+            </span>
+            <a href="{{ latest_order.customer_url }}" class="q-ui-label q-link-editorial">
+              {{ 'customer.account.view_all_orders' | t }}
+            </a>
+          {%- else -%}
+            <a href="{{ routes.collections_url }}" class="q-ui-label q-link-editorial">
+              {{ 'customer.account.explore_all' | t }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="q-account-card">
+        <div class="q-account-card__top">
+          <p class="q-mono-spec" style="margin: 0;">
+            {{ 'customer.account.archive_label' | t }}
+          </p>
+          <h2 class="q-h3">{{ 'customer.account.saved_signatures' | t }}</h2>
+        </div>
+
+        <div class="q-account-card__bottom">
+          <p class="q-mono-spec" style="margin: 0; color: var(--q-dark-01);">
+            {{ 'customer.account.orders_count' | t: count: customer.orders.size }}
+          </p>
+          <a href="{{ routes.collections_url }}" class="q-ui-label q-link-editorial">
             {{ 'customer.account.explore_all' | t }}
           </a>
-        {%- endif -%}
+        </div>
       </div>
 
-      <div class="q-principle-card" style="background-color: var(--q-light-01);">
-        <p class="q-mono-spec" style="margin: 0; color: var(--q-dark-01);">
-          {{ 'customer.account.archive_label' | t }}
-        </p>
-        <h2 class="q-h3">{{ 'customer.account.saved_signatures' | t }}</h2>
-        <p class="q-body-sm" style="margin: 0;">
-          {{ 'customer.account.orders_count' | t: count: customer.orders.size }}
-        </p>
-        <a href="{{ routes.collections_url }}" class="q-mono-spec q-link-editorial" style="margin-top: auto;">
-          {{ 'customer.account.explore_all' | t }}
-        </a>
-      </div>
+      <div class="q-account-card">
+        <div class="q-account-card__top">
+          <p class="q-mono-spec" style="margin: 0;">
+            {{ 'customer.account.address_label' | t }}
+          </p>
+          <h2 class="q-h3">{{ 'customer.account.saved_preferences' | t }}</h2>
+          {%- if customer.default_address != blank -%}
+            <div class="q-body-sm q-account-card__copy">{{ customer.default_address | format_address }}</div>
+          {%- else -%}
+            <p class="q-body-sm q-account-card__copy">{{ 'customer.account.no_address' | t }}</p>
+          {%- endif -%}
+        </div>
 
-      <div class="q-principle-card" style="background-color: var(--q-light-01);">
-        <p class="q-mono-spec" style="margin: 0; color: var(--q-dark-01);">
-          {{ 'customer.account.address_label' | t }}
-        </p>
-        <h2 class="q-h3">{{ 'customer.account.saved_preferences' | t }}</h2>
-        {%- if customer.default_address != blank -%}
-          <div class="q-body-sm">{{ customer.default_address | format_address }}</div>
-        {%- else -%}
-          <p class="q-body-sm" style="margin: 0;">{{ 'customer.account.no_address' | t }}</p>
-        {%- endif -%}
-        <a href="{{ routes.account_addresses_url }}" class="q-mono-spec q-link-editorial" style="margin-top: auto;">
-          {{ 'customer.account.manage_addresses' | t }}
-        </a>
+        <div class="q-account-card__bottom">
+          <a href="{{ routes.account_addresses_url }}" class="q-ui-label q-link-editorial">
+            {{ 'customer.account.manage_addresses' | t }}
+          </a>
+        </div>
       </div>
     </div>
 
@@ -136,12 +152,12 @@
     </div>
 
     <div class="q-account-strip">
-      <div style="display: flex; flex-direction: column; gap: 4px;">
+      <div class="q-account-strip__text">
         <p class="q-mono-spec" style="margin: 0; color: var(--q-dark-01);">{{ 'customer.account.auth_strip_title' | t }}</p>
-        <p class="q-body-sm" style="margin: 0;">{{ 'customer.account.auth_strip_copy' | t }}</p>
+        <p class="q-body-sm q-account-card__copy">{{ 'customer.account.auth_strip_copy' | t }}</p>
       </div>
 
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <div class="q-account-strip__actions">
         <a href="{{ routes.account_addresses_url }}" class="q-btn q-btn--secondary">
           {{ 'customer.account.addresses_nav' | t }}
         </a>

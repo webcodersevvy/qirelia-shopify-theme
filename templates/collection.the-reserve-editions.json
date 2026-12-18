@@ -6,7 +6,8 @@
         "color_scheme": "scheme-1",
         "layout_mode": "editorial_2col",
         "products_per_page": 12,
-        "show_reserve_badge": true
+        "show_reserve_badge": true,
+        "card_title_color": "#3E5C49"
       }
     },
     "statement": {
@@ -24,7 +25,7 @@
       "settings": {
         "collection": "the-permanent-archive",
         "media_scale": "sister",
-        "compact": true,
+        "compact": false,
         "eyebrow": "EXPLORE THE ARCHIVE",
         "button_label": "EXPLORE COLLECTION",
         "button_style": "secondary",
