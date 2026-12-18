@@ -1,0 +1,38 @@
+{%- assign group_gap = block.settings.gap | default: 0 -%}
+<div
+  class="q-accordion-group{% if group_gap == 0 %} q-accordion-group--flush{% endif %}"
+  style="--q-accordion-gap: {{ group_gap }}px;"
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Product Accordion Group",
+  "blocks": [
+    { "type": "product-accordion" }
+  ],
+  "settings": [
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between rows",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Accordion Group",
+      "category": "Product",
+      "settings": {
+        "gap": 0
+      }
+    }
+  ]
+}
+{% endschema %}

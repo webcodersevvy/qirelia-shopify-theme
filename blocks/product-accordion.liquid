@@ -32,8 +32,12 @@
         <span class="q-accordion__title">{{ block.settings.heading }}</span>
         <span class="q-accordion__sign" aria-hidden="true"></span>
       </summary>
-      <div class="q-accordion__body q-body-sm">
-        {{ body_html }}
+      <div class="q-accordion__body">
+        <div class="q-accordion__content">
+          <div class="q-accordion__inner q-body-sm">
+            {{ body_html }}
+          </div>
+        </div>
       </div>
     </details>
   </qirelia-accordion>
@@ -41,10 +45,11 @@
 {%- endif -%}
 
 {% stylesheet %}
-  .q-accordion[open] .q-accordion__sign::after {
+  .q-accordion[open]:not(.is-closing) .q-accordion__sign::after {
     content: "−";
   }
-  .q-accordion:not([open]) .q-accordion__sign::after {
+  .q-accordion:not([open]) .q-accordion__sign::after,
+  .q-accordion.is-closing .q-accordion__sign::after {
     content: "+";
   }
 {% endstylesheet %}

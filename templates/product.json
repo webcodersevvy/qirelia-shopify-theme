@@ -17,28 +17,41 @@
             "show_dynamic_checkout": false
           }
         },
-        "story": {
-          "type": "product-accordion",
+        "accordion_group": {
+          "type": "group-product-accordion",
+          "blocks": {
+            "story": {
+              "type": "product-accordion",
+              "settings": {
+                "heading": "OLFACTORY STORY & WEAR",
+                "source": "story",
+                "open_by_default": false
+              }
+            },
+            "inci": {
+              "type": "product-accordion",
+              "settings": {
+                "heading": "INGREDIENTS (INCI) & CARE",
+                "source": "inci",
+                "open_by_default": false
+              }
+            },
+            "shipping": {
+              "type": "product-accordion",
+              "settings": {
+                "heading": "FRAGRANCE SHIPPING & RETURNS",
+                "source": "shipping",
+                "open_by_default": false
+              }
+            }
+          },
+          "block_order": [
+            "story",
+            "inci",
+            "shipping"
+          ],
           "settings": {
-            "heading": "OLFACTORY STORY & WEAR",
-            "source": "story",
-            "open_by_default": false
-          }
-        },
-        "inci": {
-          "type": "product-accordion",
-          "settings": {
-            "heading": "INGREDIENTS (INCI) & CARE",
-            "source": "inci",
-            "open_by_default": false
-          }
-        },
-        "shipping": {
-          "type": "product-accordion",
-          "settings": {
-            "heading": "FRAGRANCE SHIPPING & RETURNS",
-            "source": "shipping",
-            "open_by_default": false
+            "gap": 0
           }
         }
       },
@@ -46,9 +59,7 @@
         "identity",
         "matrix",
         "selector",
-        "story",
-        "inci",
-        "shipping"
+        "accordion_group"
       ],
       "settings": {
         "color_scheme": "scheme-1"
