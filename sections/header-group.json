@@ -2,6 +2,18 @@
   "type": "header",
   "name": "Header",
   "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "enabled": true,
+        "text": "COMPLIMENTARY CLASS 3 GROUND SHIPPING ON ALL ORDERS",
+        "invert_colors": true,
+        "color_scheme": "scheme-2",
+        "show_bottom_border": false,
+        "font_size": 10,
+        "letter_spacing": 12
+      }
+    },
     "header": {
       "type": "header",
       "settings": {
@@ -11,6 +23,7 @@
     }
   },
   "order": [
+    "announcement-bar",
     "header"
   ]
 }

@@ -51,6 +51,7 @@
     }
   },
   "header": {
+    "announcement_label": "Store announcement",
     "menu_label": "MENU",
     "close_label": "CLOSE",
     "bag_label": "BAG",

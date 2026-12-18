@@ -30,6 +30,7 @@ body {
 
 body.q-scroll-locked {
   overflow: hidden;
+  padding-right: var(--q-scrollbar-compensation, 0px);
 }
 
 img,
@@ -110,6 +111,51 @@ button {
 
 .q-section--divided {
   border-top: var(--q-hairline);
+}
+
+/* ==========================================================================
+   ANNOUNCEMENT BAR (Mobile-First)
+   ========================================================================== */
+.q-announcement {
+  width: 100%;
+  padding: 10px var(--q-gutter);
+  background-color: var(--q-announcement-bg, var(--q-dark-01));
+  color: var(--q-announcement-ink, var(--q-light-01));
+  text-align: center;
+}
+
+.q-announcement--bordered {
+  border-bottom: 1px solid var(--q-border, var(--q-light-04));
+}
+
+.q-announcement__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 18px;
+}
+
+.q-announcement__text {
+  margin: 0;
+  font-family: var(--q-font-mono, "Azeret Mono", ui-monospace, monospace);
+  font-size: var(--q-announcement-fs, 10px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: var(--q-announcement-ls, 0.12em);
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.q-announcement__link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: opacity 0.2s var(--q-ease);
+}
+
+.q-announcement__link:hover {
+  opacity: 0.78;
 }
 
 /* ==========================================================================
@@ -2207,7 +2253,7 @@ qirelia-accordion {
    TABLET BREAKPOINT — @media (min-width: 810px)
    ========================================================================== */
 @media (min-width: 810px) {
-  .q-header.is-drawer-open .q-header__rail {
+  .q-header.is-menu-open .q-header__rail {
     height: 72px;
   }
 
@@ -2599,7 +2645,7 @@ qirelia-accordion {
    DESKTOP BREAKPOINT — @media (min-width: 1200px)
    ========================================================================== */
 @media (min-width: 1200px) {
-  .q-header.is-drawer-open .q-header__rail {
+  .q-header.is-menu-open .q-header__rail {
     height: var(--q-header-h, 78px);
   }
 

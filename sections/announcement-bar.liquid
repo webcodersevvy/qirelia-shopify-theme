@@ -1,0 +1,101 @@
+{%- if section.settings.enabled and section.settings.text != blank -%}
+  {%- liquid
+    assign tracking = section.settings.letter_spacing | times: 0.01 | append: 'em'
+    assign bar_bg = 'var(--q-bg, var(--q-light-01))'
+    assign bar_ink = 'var(--q-ink, var(--q-dark-01))'
+    if section.settings.invert_colors
+      assign bar_bg = 'var(--q-dark-01)'
+      assign bar_ink = 'var(--q-light-01)'
+    endif
+  -%}
+  <aside
+    class="color-{{ section.settings.color_scheme }} q-color-scheme q-announcement{% if section.settings.show_bottom_border %} q-announcement--bordered{% endif %}"
+    style="--q-announcement-bg: {{ bar_bg }}; --q-announcement-ink: {{ bar_ink }}; --q-announcement-fs: {{ section.settings.font_size }}px; --q-announcement-ls: {{ tracking }};"
+    aria-label="{{ 'header.announcement_label' | t }}"
+  >
+    <div class="q-container q-announcement__inner">
+      {%- if section.settings.link != blank -%}
+        <a href="{{ section.settings.link }}" class="q-announcement__text q-announcement__link">
+          {{ section.settings.text | escape }}
+        </a>
+      {%- else -%}
+        <p class="q-announcement__text">
+          {{ section.settings.text | escape }}
+        </p>
+      {%- endif -%}
+    </div>
+  </aside>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "class": "q-announcement-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement text",
+      "default": "COMPLIMENTARY CLASS 3 GROUND SHIPPING ON ALL ORDERS"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Announcement link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "checkbox",
+      "id": "invert_colors",
+      "label": "Use obsidian dark background",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme (when dark background is off)",
+      "default": "scheme-2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bottom_border",
+      "label": "Show bottom hairline border",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font size",
+      "min": 9,
+      "max": 13,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "label": "Letter spacing (x0.01 em)",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "default": 12,
+      "info": "12 equals 0.12em tracking."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar"
+    }
+  ]
+}
+{% endschema %}

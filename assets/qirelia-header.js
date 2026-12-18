@@ -28,7 +28,7 @@
       clearTimeout(this.hoverTimer);
       document.removeEventListener('keydown', this.onKeyDown);
       window.removeEventListener('qirelia:cart-updated', this.onCartUpdated);
-      document.body.classList.remove('q-scroll-locked');
+      this.setScrollLock(false);
     }
 
     bindEvents() {
@@ -163,13 +163,28 @@
       else this.openDrawer(name);
     }
 
+    setScrollLock(locked) {
+      if (locked) {
+        if (!document.body.classList.contains('q-scroll-locked')) {
+          const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+          document.documentElement.style.setProperty('--q-scrollbar-compensation', `${scrollbarWidth}px`);
+          document.body.classList.add('q-scroll-locked');
+        }
+      } else {
+        document.body.classList.remove('q-scroll-locked');
+        document.documentElement.style.removeProperty('--q-scrollbar-compensation');
+      }
+    }
+
     openDrawer(name, { moveFocus = true } = {}) {
       if (name === 'bag' && this.isCartPage()) return;
       if (!this.activeDrawer) {
         this.lastFocused = document.activeElement;
       }
+      const isMenuOpen = name === 'mobile' || name === 'mega';
       this.activeDrawer = name;
       this.classList.add('is-drawer-open');
+      this.classList.toggle('is-menu-open', isMenuOpen);
       [this.megaDrawer, this.bagDrawer, this.mobileDrawer].forEach((d) => {
         if (!d) return;
         const isOpen = d.dataset.drawer === name;
@@ -180,7 +195,6 @@
       if (this.backdrop) this.backdrop.classList.add('is-visible');
       if (this.megaBtn) this.megaBtn.setAttribute('aria-expanded', String(name === 'mega'));
       if (this.menuTrigger) {
-        const isMenuOpen = name === 'mobile' || name === 'mega';
         this.menuTrigger.setAttribute('aria-expanded', String(isMenuOpen));
         if (this.menuLabel) {
           this.menuLabel.textContent = isMenuOpen
@@ -191,18 +205,19 @@
       this.bagTriggers.forEach((b) => b.setAttribute('aria-expanded', String(name === 'bag')));
 
       const shouldLock = !DESKTOP_MQ.matches || name === 'bag';
-      document.body.classList.toggle('q-scroll-locked', shouldLock);
+      this.setScrollLock(shouldLock);
 
       if (moveFocus) {
         const panel = this.getActiveDrawerEl();
         const firstFocusable = panel?.querySelector(FOCUSABLE_SELECTOR);
-        if (firstFocusable) firstFocusable.focus();
+        if (firstFocusable) firstFocusable.focus({ preventScroll: true });
       }
     }
 
     closeAll({ restoreFocus = true } = {}) {
       this.activeDrawer = null;
       this.classList.remove('is-drawer-open');
+      this.classList.remove('is-menu-open');
       [this.megaDrawer, this.bagDrawer, this.mobileDrawer].forEach((d) => {
         if (!d) return;
         d.classList.remove('is-open');
@@ -218,10 +233,10 @@
         }
       }
       this.bagTriggers.forEach((b) => b.setAttribute('aria-expanded', 'false'));
-      document.body.classList.remove('q-scroll-locked');
+      this.setScrollLock(false);
 
       if (restoreFocus && this.lastFocused && typeof this.lastFocused.focus === 'function') {
-        this.lastFocused.focus();
+        this.lastFocused.focus({ preventScroll: true });
         this.lastFocused = null;
       }
     }
