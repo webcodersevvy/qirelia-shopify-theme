@@ -1,7 +1,7 @@
 {%- liquid
   assign disclaimer_page = section.settings.related_page | default: pages['disclaimer']
 -%}
-<section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-bottom: clamp(72px, 7.8vw, 112px);">
+<section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-bottom: var(--q-section-py);">
   <div class="q-container">
     <div class="q-legal-split">
       <aside class="q-legal-index" aria-label="{{ section.settings.index_heading }}">

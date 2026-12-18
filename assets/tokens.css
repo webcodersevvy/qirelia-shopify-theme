@@ -1,5 +1,9 @@
 /* ==========================================================================
    QIRÉLIA — Design Tokens, Fluid Typography & Architectural Primitives
+   Mobile-first breakpoints:
+     - Base:    Phone   (< 810px, designed at 390px)
+     - Tablet:  @media (min-width: 810px)  (810px – 1199.98px)
+     - Desktop: @media (min-width: 1200px) (1200px+)
    Strict 0px geometry · 1px hairlines · Pure White (#FFFFFF) canvas
    ========================================================================== */
 
@@ -25,30 +29,35 @@
   --q-bright-02: #3E5C49;
   --q-bright-03: #9E362F;
 
-  /* Radii & Borders */
+  /* Radii & Hairline Borders */
   --q-radius: 0px;
   --q-hairline: 1px solid var(--q-border, var(--q-light-04));
   --q-hairline-strong: 1px solid var(--q-light-05);
   --q-hairline-ink: 1px solid var(--q-dark-01);
   --q-hairline-amber: 1px solid var(--q-bright-01);
 
-  /* Fluid Container & Gutters */
+  /* Mobile-First Layout & Spacing Tokens */
   --q-container-max: 1344px;
-  --q-container-rail: 1328px;
-  --q-gutter: clamp(20px, 3.33vw, 48px);
-  --q-gutter-rail: clamp(16px, 3.88vw, 56px);
+  --q-container-rail: 1344px;
+  --q-gutter: 16px;
+  --q-gutter-rail: 16px;
+  --q-section-py: 48px;
+  --q-header-h: 64px;
 
-  /* Fluid Typography Scale (390px -> 810px -> 1440px) */
-  --q-text-display-xl: clamp(2.625rem, 1.509rem + 4.000vw, 5.25rem);
-  --q-text-h1: clamp(2.125rem, 1.404rem + 2.667vw, 3.875rem);
-  --q-text-h2: clamp(1.75rem, 1.269rem + 1.714vw, 2.875rem);
-  --q-text-h3: clamp(1.375rem, 1.108rem + 0.952vw, 2rem);
-  --q-text-h4: 1.125rem;
-  --q-text-body-lg: 1rem;
-  --q-text-body: 0.875rem;
-  --q-text-body-sm: 0.75rem;
-  --q-text-ui: 0.6875rem;
-  --q-text-mono: 0.625rem;
+  /* Framer-Matched Fluid Typography Scale (390px → 810px → 1200px+) */
+  --q-text-display-xl: clamp(2.375rem, 1.45rem + 3.6vw, 4.5rem);  /* 38px → 72px */
+  --q-text-h1: clamp(2.125rem, 1.38rem + 2.95vw, 4rem);           /* 34px → 64px */
+  --q-text-h2: clamp(1.75rem, 1.25rem + 1.95vw, 3rem);            /* 28px → 48px */
+  --q-text-h3: clamp(1.375rem, 1.125rem + 0.95vw, 2rem);          /* 22px → 32px */
+  --q-text-h4: 1.125rem;                                           /* 18px */
+  --q-text-body-lg: 1rem;                                          /* 16px */
+  --q-text-body: 0.9375rem;                                        /* 15px */
+  --q-text-body-sm: 0.8125rem;                                     /* 13px */
+  --q-text-ui: 0.75rem;                                            /* 12px */
+  --q-text-mono: 0.625rem;                                         /* 10px */
+  --q-text-card-title: 1.375rem;                                   /* 22px */
+  --q-text-card-price: 1rem;                                       /* 16px */
+  --q-text-clause: 1.5rem;                                         /* 24px */
 
   /* Transitions */
   --q-ease: cubic-bezier(0.2, 0, 0, 1);
@@ -66,6 +75,24 @@
   --q-z-skip: 300;
 }
 
+@media (min-width: 810px) {
+  :root {
+    --q-gutter: 32px;
+    --q-gutter-rail: 32px;
+    --q-section-py: 64px;
+    --q-header-h: 68px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --q-gutter: 48px;
+    --q-gutter-rail: 48px;
+    --q-section-py: 80px;
+    --q-header-h: 78px;
+  }
+}
+
 /* Color scheme surface utility */
 .q-color-scheme {
   background-color: var(--q-bg, var(--q-light-01));
@@ -76,7 +103,8 @@
 .q-display-xl,
 .q-h1,
 .q-h2,
-.q-h3 {
+.q-h3,
+.q-clause-heading {
   font-family: var(--q-font-display, "Bodoni Moda", Georgia, serif);
   font-weight: 400;
   font-style: normal;
@@ -87,25 +115,31 @@
 
 .q-display-xl {
   font-size: var(--q-text-display-xl);
-  line-height: 0.96;
+  line-height: 1.02;
   letter-spacing: -0.025em;
 }
 
 .q-h1 {
   font-size: var(--q-text-h1);
-  line-height: 1.02;
+  line-height: 1.05;
   letter-spacing: -0.02em;
 }
 
 .q-h2 {
   font-size: var(--q-text-h2);
   line-height: 1.08;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .q-h3 {
   font-size: var(--q-text-h3);
-  line-height: 1.14;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.q-clause-heading {
+  font-size: var(--q-text-clause);
+  line-height: 1.2;
   letter-spacing: -0.01em;
 }
 
@@ -123,7 +157,7 @@
   font-family: var(--q-font-body, "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif);
   font-size: var(--q-text-body-lg);
   font-weight: 400;
-  line-height: 1.62;
+  line-height: 1.65;
   color: var(--q-dark-03);
 }
 
@@ -131,7 +165,7 @@
   font-family: var(--q-font-body, "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif);
   font-size: var(--q-text-body);
   font-weight: 400;
-  line-height: 1.62;
+  line-height: 1.65;
   color: var(--q-dark-03);
 }
 
@@ -139,7 +173,7 @@
   font-family: var(--q-font-body, "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif);
   font-size: var(--q-text-body-sm);
   font-weight: 400;
-  line-height: 1.52;
+  line-height: 1.55;
   letter-spacing: 0.01em;
   color: var(--q-dark-04);
 }
@@ -148,8 +182,8 @@
   font-family: var(--q-font-body, "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif);
   font-size: var(--q-text-ui);
   font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 0.09em;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--q-dark-01);
 }
@@ -158,8 +192,8 @@
   font-family: var(--q-font-mono, "Azeret Mono", ui-monospace, monospace);
   font-size: var(--q-text-mono);
   font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: 0.06em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--q-dark-04);
 }
@@ -169,7 +203,7 @@
   font-feature-settings: "tnum" on;
 }
 
-/* Link Presets */
+/* Link Presets (matching Framer LinkStylePresetNodes) */
 .q-link-nav {
   font-family: var(--q-font-body, "Satoshi", sans-serif);
   font-size: 11px;
@@ -289,10 +323,17 @@
   font-family: var(--q-font-mono, "Azeret Mono", monospace);
   font-size: 10px;
   line-height: 1.35;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--q-dark-01);
   max-width: 100%;
+}
+
+.q-badge-reserve--text {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--q-bright-03);
 }
 
 .q-hairline {
@@ -371,4 +412,15 @@
 .q-status-banner--error {
   border-color: var(--q-bright-03);
   color: var(--q-bright-03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

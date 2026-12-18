@@ -153,7 +153,7 @@
           aria-label="{{ 'general.accessibility.open_bag' | t }}"
         >
           <span>{{ 'header.bag_label' | t }}</span>
-          <span data-bag-count>({{ cart.item_count }})</span>
+          <span class="q-header__bag-count" data-bag-count>({{ cart.item_count }})</span>
         </a>
       </div>
     </nav>
@@ -166,6 +166,7 @@
       class="q-drawer q-section--rail"
       data-drawer="mega"
       role="region"
+      aria-hidden="true"
       aria-label="{{ 'header.mega.eyebrow' | t }}"
     >
       <div class="q-container--rail">
@@ -176,7 +177,7 @@
           <span class="q-mono-spec">{{ 'header.tap_hint' | t }}</span>
         </div>
 
-        <div class="q-mega__inner">
+        <qirelia-mega-menu class="q-mega__inner">
           <div>
             <div class="q-mega__eyebrow">
               <span class="q-mono-spec">{{ 'header.mega.eyebrow' | t }}</span>
@@ -294,7 +295,7 @@
               </div>
             {%- endfor -%}
           </div>
-        </div>
+        </qirelia-mega-menu>
       </div>
     </div>
   {%- endif -%}
@@ -306,6 +307,7 @@
     data-drawer="bag"
     role="dialog"
     aria-modal="true"
+    aria-hidden="true"
     aria-label="{{ 'cart.page.title' | t }}"
   >
     <div data-cart-drawer-mount>
@@ -323,6 +325,7 @@
     class="q-drawer q-section--rail"
     data-drawer="mobile"
     role="region"
+    aria-hidden="true"
     aria-label="{{ 'general.accessibility.open_menu' | t }}"
   >
     <div class="q-container--rail q-mobile-drawer__inner">

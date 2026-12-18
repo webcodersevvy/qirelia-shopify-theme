@@ -35,7 +35,7 @@
     assign split_body = linked_col.description | strip_html
   endif
 
-  assign fallback_file = section.settings.fallback_asset | default: 'qirelia-still-life.jpg'
+  assign fallback_file = section.settings.fallback_asset | default: 'qirelia-still-life.png'
   assign btn_class = 'q-btn q-btn--secondary'
   if section.settings.button_style == 'primary'
     assign btn_class = 'q-btn q-btn--primary'
@@ -54,7 +54,7 @@
             alt: media_alt,
             width: 1200,
             height: 900,
-            sizes: '(max-width: 1023px) 100vw, 54vw'
+            sizes: '(min-width: 1200px) 50vw, 100vw'
           %}
         {%- else -%}
           {% render 'media-image',
@@ -63,7 +63,7 @@
             alt: media_alt,
             width: 1200,
             height: 900,
-            sizes: '(max-width: 1023px) 100vw, 54vw'
+            sizes: '(min-width: 1200px) 50vw, 100vw'
           %}
         {%- endif -%}
       </div>
@@ -120,12 +120,12 @@
       "id": "fallback_asset",
       "label": "Default editorial asset (when image & collection unset)",
       "options": [
-        { "value": "qirelia-still-life.jpg", "label": "Limestone Flacon Still Life" },
-        { "value": "qirelia-flacon-craft.jpg", "label": "Luminous Stillness Study" },
-        { "value": "qirelia-reserve-cover.jpg", "label": "Reserve Editions Study" },
-        { "value": "qirelia-silice-thumb.jpg", "label": "Permanent Archive Study" }
+        { "value": "qirelia-still-life.png", "label": "Limestone Flacon Still Life" },
+        { "value": "qirelia-flacon-craft.png", "label": "Luminous Stillness Study" },
+        { "value": "qirelia-reserve-cover.png", "label": "Reserve Editions Study" },
+        { "value": "qirelia-silice-thumb.png", "label": "Permanent Archive Study" }
       ],
-      "default": "qirelia-still-life.jpg"
+      "default": "qirelia-still-life.png"
     },
     {
       "type": "select",

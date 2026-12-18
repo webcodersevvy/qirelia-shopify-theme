@@ -105,6 +105,26 @@
           {%- capture default_copyright -%}© {{ current_year }} {{ shop.name | upcase }}. ALL RIGHTS RESERVED.{%- endcapture -%}
           {{ section.settings.copyright_left | default: default_copyright }}
         </p>
+
+        {%- if section.settings.show_country_selector and localization.available_countries.size > 1 -%}
+          {%- form 'localization', id: 'FooterCountryForm', class: 'q-footer__localization' -%}
+            <label for="FooterCountrySelect" class="visually-hidden">Country/region</label>
+            <select
+              id="FooterCountrySelect"
+              name="country_code"
+              class="q-select"
+              style="min-height: 38px; padding: 6px 12px; width: auto; font-size: 10px; font-family: var(--q-font-mono, monospace); text-transform: uppercase; letter-spacing: 0.08em;"
+              onchange="this.form.submit()"
+            >
+              {%- for country in localization.available_countries -%}
+                <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+                  {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                </option>
+              {%- endfor -%}
+            </select>
+          {%- endform -%}
+        {%- endif -%}
+
         {%- if section.settings.copyright_right != blank -%}
           <p class="q-mono-spec" style="margin: 0;">
             {{ section.settings.copyright_right }}
@@ -253,6 +273,12 @@
       "id": "copyright_right",
       "label": "Concentration signature",
       "default": "20% EAU DE PARFUM  ·  30% EXTRAIT DE PARFUM"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_selector",
+      "label": "Show country/currency selector (multi-market)",
+      "default": false
     }
   ]
 }

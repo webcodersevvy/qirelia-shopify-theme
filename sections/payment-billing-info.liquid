@@ -1,4 +1,4 @@
-<section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-top: clamp(36px, 4.4vw, 64px); padding-bottom: clamp(72px, 7.8vw, 112px);">
+<section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-block: var(--q-section-py);">
   <div class="q-container" style="display: flex; flex-direction: column; gap: 36px;">
     <nav class="q-stepper" aria-label="{{ section.settings.heading }}">
       <a href="{{ routes.cart_url }}" class="q-mono-spec q-link-footer">{{ 'cart.stepper.bag' | t }}</a>
@@ -32,11 +32,13 @@
           <p class="q-body" style="margin: 0;">{{ section.settings.checkout_copy }}</p>
 
           {%- if shop.enabled_payment_types.size > 0 -%}
-            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;" aria-label="{{ section.settings.accepted_methods_label }}">
+            <ul class="q-payment-icons" aria-label="{{ section.settings.accepted_methods_label }}">
               {%- for type in shop.enabled_payment_types -%}
-                <span class="q-status-pill" style="padding: 6px 10px;">{{ type | replace: '_', ' ' }}</span>
+                <li class="q-payment-icons__item">
+                  {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+                </li>
               {%- endfor -%}
-            </div>
+            </ul>
           {%- endif -%}
 
           <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px;">

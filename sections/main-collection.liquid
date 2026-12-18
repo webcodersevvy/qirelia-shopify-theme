@@ -152,7 +152,8 @@
                   product: prod,
                   card_style: 'catalogue',
                   show_reserve_badge: is_reserve,
-                  show_sensory_lead: true
+                  show_sensory_lead: true,
+                  title_color: section.settings.card_title_color
                 %}
               {%- endfor -%}
             </div>
@@ -242,6 +243,12 @@
       "id": "show_reserve_badge",
       "label": "Always show Reserve Edition badges",
       "default": false
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card title color",
+      "default": "#141414"
     },
     {
       "type": "header",

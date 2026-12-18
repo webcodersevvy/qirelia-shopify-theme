@@ -42,7 +42,7 @@
             {% render 'media-image',
               image: primary_media,
               alt: primary_alt,
-              sizes: '(max-width: 809px) 100vw, 55vw',
+              sizes: '(min-width: 1200px) 55vw, 100vw',
               eager: true
             %}
           </div>
@@ -55,7 +55,7 @@
                   {% render 'media-image',
                     image: second_media,
                     alt: second_alt,
-                    sizes: '(max-width: 809px) 50vw, 28vw'
+                    sizes: '(min-width: 1200px) 28vw, 50vw'
                   %}
                 </div>
               {%- endif -%}
@@ -65,7 +65,7 @@
                   {% render 'media-image',
                     image: third_media,
                     alt: third_alt,
-                    sizes: '(max-width: 809px) 50vw, 28vw'
+                    sizes: '(min-width: 1200px) 28vw, 50vw'
                   %}
                 </div>
               {%- endif -%}
@@ -83,19 +83,16 @@
   <div class="q-adjacent-band">
     <div class="q-container">
       <nav class="q-adjacent__nav" aria-label="Adjacent compositions">
-        <div>
+        <a href="{{ routes.collections_url }}" class="q-mono-spec q-link-footer">
+          {{ 'products.product.view_all_compositions' | t }}
+        </a>
+
+        <div class="q-adjacent__pair">
           {%- if prev_prod != blank -%}
             <a href="{{ prev_prod.url }}" class="q-mono-spec q-link-editorial">
               {{ 'products.product.prev_composition' | t: title: prev_prod.title }}
             </a>
           {%- endif -%}
-        </div>
-
-        <a href="{{ routes.collections_url }}" class="q-mono-spec q-link-footer">
-          {{ 'products.product.view_all_compositions' | t }}
-        </a>
-
-        <div>
           {%- if next_prod != blank -%}
             <a href="{{ next_prod.url }}" class="q-mono-spec q-link-editorial">
               {{ 'products.product.next_composition' | t: title: next_prod.title }}

@@ -1,4 +1,4 @@
-<section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-top: clamp(36px, 4.4vw, 64px); padding-bottom: clamp(72px, 7.8vw, 112px);">
+<section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-block: var(--q-section-py);">
   <div class="q-container" style="display: flex; flex-direction: column; gap: 40px;">
     {% render 'breadcrumbs', current_label: blog.title %}
 
@@ -24,7 +24,7 @@
                 {% render 'media-image',
                   image: article.image,
                   alt: art_alt,
-                  sizes: '(max-width: 809px) 100vw, (max-width: 1023px) 50vw, 33vw'
+                  sizes: '(min-width: 1200px) 33vw, (min-width: 810px) 50vw, 100vw'
                 %}
               </a>
             {%- endif -%}

@@ -7,10 +7,10 @@
   <div class="q-hero__media">
     {% render 'media-image',
       image: section.settings.image,
-      fallback_asset: 'qirelia-hero.jpg',
+      fallback_asset: 'qirelia-hero.png',
       alt: hero_alt,
-      width: 1200,
-      height: 1799,
+      width: 1670,
+      height: 941,
       sizes: '100vw',
       eager: true
     %}
@@ -21,12 +21,14 @@
       {%- if section.blocks.size > 0 -%}
         {% content_for 'blocks' %}
       {%- else -%}
-        {%- if section.settings.eyebrow != blank -%}
-          <p class="q-mono-spec" style="margin: 0;">{{ section.settings.eyebrow }}</p>
-        {%- endif -%}
-        {%- if section.settings.heading != blank -%}
-          <h1 class="q-h1" style="white-space: pre-line;">{{ section.settings.heading }}</h1>
-        {%- endif -%}
+        <div class="q-hero__card-copy">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="q-mono-spec" style="margin: 0;">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h1 class="q-h1" style="white-space: pre-line;">{{ section.settings.heading }}</h1>
+          {%- endif -%}
+        </div>
         {%- if section.settings.button_label != blank -%}
           <a href="{{ col_link }}" class="q-btn q-btn--primary">
             {{ section.settings.button_label }}

@@ -3,7 +3,7 @@
   assign contact_page = pages['contact']
 -%}
 
-<section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-top: clamp(36px, 4.4vw, 64px); padding-bottom: clamp(72px, 7.8vw, 112px);">
+<section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-block: var(--q-section-py);">
   <div class="q-container" style="display: flex; flex-direction: column; gap: 36px;">
     <a href="{{ routes.account_url }}" class="q-mono-spec q-link-footer" style="align-self: flex-start;">
       {{ 'customer.order.back' | t }}

@@ -4,7 +4,9 @@
   @param {object} [product] - Shopify product drop
   @param {string} [card_style] - Layout variant: home | catalogue | shop
   @param {boolean} [show_reserve_badge] - Show Reserve edition stamp above title
+  @param {string} [badge_style] - Badge style: text | pill (default: text matching Framer)
   @param {boolean} [show_sensory_lead] - Show sensory lead line (catalogue style)
+  @param {string} [title_color] - Optional CSS color override for card title
 {% enddoc %}
 {%- liquid
   assign style_mod = card_style | default: 'home'
@@ -15,9 +17,14 @@
     assign wrapper_class = 'q-card q-card--shop'
   endif
 
-  assign sizes_attr = '(max-width: 809px) 100vw, 50vw'
-  if style_mod == 'shop'
-    assign sizes_attr = '(max-width: 809px) 100vw, (max-width: 1023px) 50vw, 33vw'
+  assign sizes_attr = '(min-width: 810px) 50vw, 100vw'
+  if style_mod == 'shop' or style_mod == 'home'
+    assign sizes_attr = '(min-width: 1200px) 33vw, (min-width: 810px) 50vw, 100vw'
+  endif
+
+  assign badge_class = 'q-badge-reserve'
+  if badge_style == 'text' or badge_style == blank
+    assign badge_class = 'q-badge-reserve q-badge-reserve--text'
   endif
 -%}
 
@@ -41,32 +48,37 @@
       %}
     </div>
 
-    {%- if show_reserve_badge and badge_text != blank -%}
-      <span class="q-badge-reserve">{{ badge_text }}</span>
-    {%- endif -%}
-
-    <div class="q-card__meta">
-      <div class="q-card__title-row">
-        <h3 class="q-card__title">{{ product.title }}</h3>
-        <span class="q-card__price q-tnum">
-          {%- if style_mod == 'catalogue' and settings.show_currency_code -%}
-            {{ product.price_min | money_without_trailing_zeros }} {{ cart.currency.iso_code }}
-          {%- else -%}
-            {{ product.price_min | money_without_trailing_zeros }}
-          {%- endif -%}
-        </span>
-      </div>
-
-      {%- if style_mod == 'catalogue' -%}
-        {%- if show_sensory_lead and sensory_lead != blank -%}
-          <p class="q-body" style="margin: 0; color: var(--q-dark-03);">{{ sensory_lead }}</p>
-        {%- endif -%}
-        {%- if formats_meta != blank -%}
-          <p class="q-mono-spec" style="margin: 0;">{{ formats_meta }}</p>
-        {%- endif -%}
-      {%- elsif short_meta != blank -%}
-        <p class="q-mono-spec" style="margin: 0;">{{ short_meta }}</p>
+    <div class="q-card__body">
+      {%- if show_reserve_badge and badge_text != blank -%}
+        <span class="{{ badge_class }}">{{ badge_text }}</span>
       {%- endif -%}
+
+      <div class="q-card__meta">
+        <div class="q-card__title-row">
+          <h3
+            class="q-card__title"
+            {% if title_color != blank %}style="--q-card-title-color: {{ title_color }};"{% endif %}
+          >{{ product.title }}</h3>
+          <span class="q-card__price q-tnum">
+            {%- if style_mod == 'catalogue' and settings.show_currency_code -%}
+              {{ product.price_min | money_without_trailing_zeros }} {{ cart.currency.iso_code }}
+            {%- else -%}
+              {{ product.price_min | money_without_trailing_zeros }}
+            {%- endif -%}
+          </span>
+        </div>
+
+        {%- if style_mod == 'catalogue' -%}
+          {%- if show_sensory_lead and sensory_lead != blank -%}
+            <p class="q-body" style="margin: 0; color: var(--q-dark-03);">{{ sensory_lead }}</p>
+          {%- endif -%}
+          {%- if formats_meta != blank -%}
+            <p class="q-mono-spec" style="margin: 0;">{{ formats_meta }}</p>
+          {%- endif -%}
+        {%- elsif short_meta != blank -%}
+          <p class="q-mono-spec" style="margin: 0;">{{ short_meta }}</p>
+        {%- endif -%}
+      </div>
     </div>
   </a>
 {%- else -%}
@@ -74,9 +86,11 @@
     <div class="q-card__media">
       {{ 'product-1' | placeholder_svg_tag }}
     </div>
-    <div class="q-card__meta">
-      <div class="q-card__title-row">
-        <h3 class="q-card__title">{{ 'collections.general.empty' | t }}</h3>
+    <div class="q-card__body">
+      <div class="q-card__meta">
+        <div class="q-card__title-row">
+          <h3 class="q-card__title">{{ 'collections.general.empty' | t }}</h3>
+        </div>
       </div>
     </div>
   </div>

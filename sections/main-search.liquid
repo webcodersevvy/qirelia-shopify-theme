@@ -1,4 +1,4 @@
-<section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-top: clamp(36px, 4.4vw, 64px); padding-bottom: clamp(72px, 7.8vw, 112px);">
+<section class="color-{{ section.settings.color_scheme }} q-color-scheme q-section" style="padding-block: var(--q-section-py);">
   <div class="q-container" style="display: flex; flex-direction: column; gap: 40px;">
     <div style="max-width: 720px; display: flex; flex-direction: column; gap: 14px;">
       <p class="q-mono-spec" style="margin: 0;">{{ 'general.search.eyebrow' | t }}</p>
@@ -25,6 +25,7 @@
         <div data-predictive-results></div>
       </form>
     </qirelia-predictive-search>
+    <script src="{{ 'qirelia-predictive-search.js' | asset_url }}" defer></script>
 
     {%- if search.performed -%}
       <hr class="q-hairline">

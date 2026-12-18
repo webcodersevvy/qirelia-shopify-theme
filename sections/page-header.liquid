@@ -8,7 +8,7 @@
 
 <section
   class="color-{{ section.settings.color_scheme }} q-color-scheme q-section"
-  style="padding-top: clamp(36px, 4.4vw, 64px); padding-bottom: {{ pad_bottom }};"
+  style="padding-top: var(--q-section-py); padding-bottom: {{ pad_bottom }};"
 >
   <div class="q-container" style="display: flex; flex-direction: column; gap: 32px;">
     {%- if section.settings.show_hero_image -%}
@@ -16,7 +16,7 @@
         {%- assign hero_alt = section.settings.image.alt | default: heading_text -%}
         {% render 'media-image',
           image: section.settings.image,
-          fallback_asset: 'qirelia-house-hero.jpg',
+          fallback_asset: 'qirelia-house-hero.png',
           alt: hero_alt,
           width: 1200,
           height: 1800,

@@ -3,23 +3,23 @@
   assign heading_url = target_col.url | default: routes.collections_url
   assign heading_text = section.settings.title
   if heading_text == blank and target_col != blank
-    assign prefix_num = target_col.metafields.qirelia.index_number.value
-    if prefix_num != blank
-      assign heading_text = prefix_num | append: ' / ' | append: target_col.title | upcase
-    else
-      assign heading_text = target_col.title | upcase
-    endif
+    assign heading_text = target_col.title | upcase
   endif
 
   assign dynamic_spec = section.settings.meta
-  if target_col != blank
-    assign count_padded = target_col.products_count | prepend: '0' | slice: -2, 2
+  if dynamic_spec == blank and target_col != blank
     assign col_spec_suffix = target_col.metafields.qirelia.short_spec.value
     if col_spec_suffix != blank
-      assign dynamic_spec = count_padded | append: ' COMPOSITIONS  ·  ' | append: col_spec_suffix
-    elsif dynamic_spec == blank
+      assign dynamic_spec = col_spec_suffix
+    else
+      assign count_padded = target_col.products_count | prepend: '0' | slice: -2, 2
       assign dynamic_spec = 'collections.general.compositions_count' | t: count: count_padded
     endif
+  endif
+
+  assign grid_class = 'q-grid-2'
+  if section.settings.desktop_columns == '3'
+    assign grid_class = 'q-grid-3'
   endif
 
   assign band_class = 'q-collection-band'
@@ -34,26 +34,35 @@
 <section class="color-{{ section.settings.color_scheme }} q-color-scheme {{ band_class }}">
   <div class="q-container">
     <div class="q-band-head">
-      <a href="{{ heading_url }}" class="q-mono-spec q-link-editorial" style="color: var(--q-dark-01);">
-        {{ heading_text }}
-      </a>
-      {%- if dynamic_spec != blank -%}
-        <span
-          class="q-mono-spec"
-          style="{% if section.settings.is_reserve_band %}color: var(--q-neutral-03);{% endif %}"
-        >
-          {{ dynamic_spec }}
-        </span>
+      <div class="q-band-head__left">
+        <a href="{{ heading_url }}" class="q-mono-spec" style="color: var(--q-dark-01); text-decoration: none;">
+          {{ heading_text }}
+        </a>
+        {%- if dynamic_spec != blank -%}
+          <span
+            class="q-mono-spec"
+            style="{% if section.settings.is_reserve_band %}color: var(--q-neutral-03);{% endif %}"
+          >
+            {{ dynamic_spec }}
+          </span>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_view_all -%}
+        <a href="{{ heading_url }}" class="q-mono-spec q-link-editorial">
+          {{ section.settings.view_all_label | default: 'View All' }}
+        </a>
       {%- endif -%}
     </div>
 
     {%- if target_col != blank and target_col.products_count > 0 -%}
-      <div class="q-grid-2">
+      <div class="{{ grid_class }}">
         {%- for prod in target_col.products limit: section.settings.products_to_show -%}
           {% render 'fragrance-card',
             product: prod,
             card_style: 'home',
-            show_reserve_badge: section.settings.show_reserve_badge
+            show_reserve_badge: section.settings.show_reserve_badge,
+            badge_style: section.settings.badge_style
           %}
         {%- endfor -%}
       </div>
@@ -77,12 +86,34 @@
     {
       "type": "text",
       "id": "title",
-      "label": "Left heading override (uses collection title if blank)"
+      "label": "Heading override (uses collection title if blank)"
     },
     {
       "type": "text",
       "id": "meta",
-      "label": "Right spec label fallback (uses live count & collection metafield)"
+      "label": "Concentration / spec label (reads collection metafield if blank)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View All link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View All link label",
+      "default": "View All"
+    },
+    {
+      "type": "select",
+      "id": "desktop_columns",
+      "label": "Desktop columns (min-width: 1200px)",
+      "options": [
+        { "value": "2", "label": "2 columns" },
+        { "value": "3", "label": "3 columns" }
+      ],
+      "default": "3"
     },
     {
       "type": "range",
@@ -96,13 +127,23 @@
     {
       "type": "checkbox",
       "id": "show_reserve_badge",
-      "label": "Show Reserve Edition stamp badge",
+      "label": "Show Edition stamp badge",
       "default": false
+    },
+    {
+      "type": "select",
+      "id": "badge_style",
+      "label": "Badge style",
+      "options": [
+        { "value": "text", "label": "Editorial text (Burnt Sienna)" },
+        { "value": "pill", "label": "Bordered amber pill" }
+      ],
+      "default": "text"
     },
     {
       "type": "checkbox",
       "id": "is_reserve_band",
-      "label": "Use Reserve band spacing & smoked umber spec color",
+      "label": "Use Reserve smoked umber spec color",
       "default": false
     },
     {

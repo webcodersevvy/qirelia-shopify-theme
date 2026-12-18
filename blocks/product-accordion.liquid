@@ -26,15 +26,18 @@
 -%}
 
 {%- if body_html != blank -%}
-  <details class="q-accordion" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
-    <summary class="q-accordion__trigger">
-      <span class="q-accordion__title">{{ block.settings.heading }}</span>
-      <span class="q-accordion__sign" aria-hidden="true"></span>
-    </summary>
-    <div class="q-accordion__body q-body-sm">
-      {{ body_html }}
-    </div>
-  </details>
+  <qirelia-accordion {{ block.shopify_attributes }}>
+    <details class="q-accordion" {% if block.settings.open_by_default %}open{% endif %}>
+      <summary class="q-accordion__trigger">
+        <span class="q-accordion__title">{{ block.settings.heading }}</span>
+        <span class="q-accordion__sign" aria-hidden="true"></span>
+      </summary>
+      <div class="q-accordion__body q-body-sm">
+        {{ body_html }}
+      </div>
+    </details>
+  </qirelia-accordion>
+  <script src="{{ 'qirelia-accordion.js' | asset_url }}" defer></script>
 {%- endif -%}
 
 {% stylesheet %}

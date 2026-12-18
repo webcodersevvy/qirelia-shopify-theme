@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#FFFFFF">
     <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
@@ -23,6 +24,7 @@
     {% endif %}
 
     {% render 'meta-tags' %}
+    {% render 'structured-data' %}
     {% render 'theme-tokens' %}
 
     {{ 'tokens.css' | asset_url | stylesheet_tag }}
@@ -40,8 +42,10 @@
         predictiveSearchUrl: {{ routes.predictive_search_url | json }}
       };
     </script>
+    <script src="{{ 'qirelia-cart-store.js' | asset_url }}" defer></script>
     <script src="{{ 'qirelia-header.js' | asset_url }}" defer></script>
-    <script src="{{ 'qirelia-commerce.js' | asset_url }}" defer></script>
+    <script src="{{ 'qirelia-mega-menu.js' | asset_url }}" defer></script>
+    <script src="{{ 'qirelia-cart.js' | asset_url }}" defer></script>
   </head>
 
   <body class="color-scheme-1 q-color-scheme">

@@ -79,7 +79,7 @@
     "craft": {
       "type": "editorial-split",
       "settings": {
-        "fallback_asset": "qirelia-flacon-craft.jpg",
+        "fallback_asset": "qirelia-flacon-craft.png",
         "media_scale": "craft",
         "compact": false,
         "eyebrow": "03 / LUMINOUS STILLNESS",
