@@ -1,5 +1,5 @@
 {% doc %}
-  Renders the Minimalist Bag Drawer inner content using live cart items or live store featured compositions.
+  Renders the vertical top-right Bag Drawer inner content using live cart items or live store featured compositions.
 
   @param {object} [curated_collection_primary] - Collection for primary curated signature
   @param {object} [curated_collection_secondary] - Collection for secondary curated signature
@@ -15,77 +15,83 @@
     assign secondary_prod = collections['all'].products[1]
   endif
 -%}
-<div class="q-container--rail">
+<div class="q-bag-drawer__shell">
   {%- if cart.item_count == 0 -%}
     <div class="q-bag-drawer__inner">
-      <div class="q-bag-drawer__empty">
+      <div class="q-bag-drawer__header">
         <p class="q-mono-spec" style="margin: 0;">
           {{ 'cart.drawer.count_label' | t: count: cart.item_count }}
         </p>
-        <p class="q-bag-drawer__italic-heading">{{ 'cart.drawer.empty_heading' | t }}</p>
-        <p class="q-body-sm" style="margin: 0; color: var(--q-dark-03);">
-          {{ 'cart.drawer.empty_copy' | t }}
-        </p>
-        <a href="{{ routes.all_products_collection_url }}" class="q-btn q-btn--primary">
-          {{ 'cart.drawer.empty_cta' | t }}
-        </a>
-        <a href="{{ routes.cart_url }}" class="q-mono-spec q-link-editorial">
-          {{ 'cart.drawer.open_full_bag' | t }}
-        </a>
+        <button type="button" class="q-bag-drawer__close" data-close-drawers>
+          {{ 'cart.drawer.close' | t }}
+        </button>
       </div>
 
-      <div class="q-bag-drawer__curated">
-        <div class="q-bag-drawer__curated-head">
-          <span class="q-mono-spec" style="color: var(--q-dark-01);">{{ 'cart.drawer.curated_heading' | t }}</span>
-          <button type="button" class="q-bag-drawer__close" data-close-drawers>
-            {{ 'cart.drawer.close' | t }}
-          </button>
-        </div>
-        <hr class="q-hairline">
-
-        {%- if primary_prod != blank -%}
-          <a href="{{ primary_prod.url }}" class="q-bag-drawer__curated-row">
-            <span class="q-body-sm q-link-nav" style="text-transform: none; letter-spacing: 0.01em;">
-              {{ primary_prod.title }}{% if primary_prod.metafields.qirelia.concentration.value != blank %} · {{ primary_prod.metafields.qirelia.concentration.value }}{% endif %}
-            </span>
-            <span class="q-mono-spec" style="color: var(--q-dark-01);">
-              {{ primary_prod.price_min | money_without_trailing_zeros }}
-            </span>
-          </a>
-        {%- endif -%}
-
-        {%- if secondary_prod != blank and secondary_prod.id != primary_prod.id -%}
-          <a href="{{ secondary_prod.url }}" class="q-bag-drawer__curated-row">
-            <span class="q-body-sm q-link-nav" style="text-transform: none; letter-spacing: 0.01em;">
-              {{ secondary_prod.title }}{% if secondary_prod.metafields.qirelia.concentration.value != blank %} · {{ secondary_prod.metafields.qirelia.concentration.value }}{% endif %}
-            </span>
-            <span class="q-mono-spec" style="color: var(--q-dark-01);">
-              {{ secondary_prod.price_min | money_without_trailing_zeros }}
-            </span>
-          </a>
-        {%- endif -%}
-
-        {%- if guide_page != blank -%}
-          <a href="{{ guide_page.url }}" class="q-bag-drawer__curated-row">
-            <span class="q-body-sm q-link-nav" style="text-transform: none; letter-spacing: 0.01em;">
-              {{ guide_page.title }}
-            </span>
-            <span class="q-mono-spec" style="color: var(--q-dark-01);">{{ 'cart.drawer.view_link' | t }}</span>
-          </a>
-        {%- endif -%}
-      </div>
-    </div>
-  {%- else -%}
-    <qirelia-cart class="q-bag-drawer__inner" data-section-id="cart-drawer">
-      <div class="q-bag-drawer__items">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-          <p class="q-mono-spec" style="margin: 0;">
-            {{ 'cart.drawer.count_label' | t: count: cart.item_count }}
+      <div class="q-bag-drawer__body">
+        <div class="q-bag-drawer__empty">
+          <p class="q-bag-drawer__italic-heading">{{ 'cart.drawer.empty_heading' | t }}</p>
+          <p class="q-body-sm" style="margin: 0; color: var(--q-dark-03);">
+            {{ 'cart.drawer.empty_copy' | t }}
           </p>
+          <a href="{{ routes.all_products_collection_url }}" class="q-btn q-btn--primary q-btn--full">
+            {{ 'cart.drawer.empty_cta' | t }}
+          </a>
           <a href="{{ routes.cart_url }}" class="q-mono-spec q-link-editorial">
             {{ 'cart.drawer.open_full_bag' | t }}
           </a>
         </div>
+
+        <div class="q-bag-drawer__curated">
+          <div class="q-bag-drawer__curated-head">
+            <span class="q-mono-spec" style="color: var(--q-dark-01);">{{ 'cart.drawer.curated_heading' | t }}</span>
+          </div>
+          <hr class="q-hairline">
+
+          {%- if primary_prod != blank -%}
+            <a href="{{ primary_prod.url }}" class="q-bag-drawer__curated-row">
+              <span class="q-body-sm q-link-nav" style="text-transform: none; letter-spacing: 0.01em;">
+                {{ primary_prod.title }}{% if primary_prod.metafields.qirelia.concentration.value != blank %} · {{ primary_prod.metafields.qirelia.concentration.value }}{% endif %}
+              </span>
+              <span class="q-mono-spec" style="color: var(--q-dark-01);">
+                {{ primary_prod.price_min | money_without_trailing_zeros }}
+              </span>
+            </a>
+          {%- endif -%}
+
+          {%- if secondary_prod != blank and secondary_prod.id != primary_prod.id -%}
+            <a href="{{ secondary_prod.url }}" class="q-bag-drawer__curated-row">
+              <span class="q-body-sm q-link-nav" style="text-transform: none; letter-spacing: 0.01em;">
+                {{ secondary_prod.title }}{% if secondary_prod.metafields.qirelia.concentration.value != blank %} · {{ secondary_prod.metafields.qirelia.concentration.value }}{% endif %}
+              </span>
+              <span class="q-mono-spec" style="color: var(--q-dark-01);">
+                {{ secondary_prod.price_min | money_without_trailing_zeros }}
+              </span>
+            </a>
+          {%- endif -%}
+
+          {%- if guide_page != blank -%}
+            <a href="{{ guide_page.url }}" class="q-bag-drawer__curated-row">
+              <span class="q-body-sm q-link-nav" style="text-transform: none; letter-spacing: 0.01em;">
+                {{ guide_page.title }}
+              </span>
+              <span class="q-mono-spec" style="color: var(--q-dark-01);">{{ 'cart.drawer.view_link' | t }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- else -%}
+    <qirelia-cart class="q-bag-drawer__inner" data-section-id="cart-drawer">
+      <div class="q-bag-drawer__header">
+        <p class="q-mono-spec" style="margin: 0;">
+          {{ 'cart.drawer.count_label' | t: count: cart.item_count }}
+        </p>
+        <button type="button" class="q-bag-drawer__close" data-close-drawers>
+          {{ 'cart.drawer.close' | t }}
+        </button>
+      </div>
+
+      <div class="q-bag-drawer__items">
         {%- for item in cart.items -%}
           <div class="q-bag-drawer__item">
             <a href="{{ item.url }}" class="q-bag-drawer__thumb">
@@ -142,30 +148,29 @@
         {%- endfor -%}
       </div>
 
-      <div class="q-bag-drawer__curated">
-        <div class="q-bag-drawer__curated-head">
-          <span class="q-mono-spec" style="color: var(--q-dark-01);">{{ 'cart.page.summary_heading' | t }}</span>
-          <button type="button" class="q-bag-drawer__close" data-close-drawers>
-            {{ 'cart.drawer.close' | t }}
-          </button>
+      <div class="q-bag-drawer__footer">
+        <div class="q-bag-drawer__curated">
+          <div class="q-bag-drawer__curated-head">
+            <span class="q-mono-spec" style="color: var(--q-dark-01);">{{ 'cart.page.summary_heading' | t }}</span>
+          </div>
+          <hr class="q-hairline">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span class="q-mono-spec">{{ 'cart.drawer.subtotal_label' | t }}</span>
+            <span class="q-h3 q-tnum" style="font-size: 24px;">
+              {{ cart.total_price | money_without_trailing_zeros }}
+              {% if settings.show_currency_code %}{{ cart.currency.iso_code }}{% endif %}
+            </span>
+          </div>
+          <p class="q-body-sm" style="margin: 0; text-align: justify;">{{ 'cart.page.policy_note' | t }}</p>
+          <form action="{{ routes.cart_url }}" method="post">
+            <button type="submit" name="checkout" class="q-btn q-btn--primary q-btn--full">
+              {{ 'cart.drawer.checkout_cta' | t }}
+            </button>
+          </form>
+          <a href="{{ routes.cart_url }}" class="q-btn q-btn--secondary q-btn--full">
+            {{ 'cart.drawer.open_full_bag' | t }}
+          </a>
         </div>
-        <hr class="q-hairline">
-        <div style="display: flex; align-items: center; justify-content: space-between;">
-          <span class="q-mono-spec">{{ 'cart.drawer.subtotal_label' | t }}</span>
-          <span class="q-h3 q-tnum" style="font-size: 24px;">
-            {{ cart.total_price | money_without_trailing_zeros }}
-            {% if settings.show_currency_code %}{{ cart.currency.iso_code }}{% endif %}
-          </span>
-        </div>
-        <p class="q-body-sm" style="margin: 0;">{{ 'cart.page.policy_note' | t }}</p>
-        <form action="{{ routes.cart_url }}" method="post">
-          <button type="submit" name="checkout" class="q-btn q-btn--primary q-btn--full">
-            {{ 'cart.drawer.checkout_cta' | t }}
-          </button>
-        </form>
-        <a href="{{ routes.cart_url }}" class="q-btn q-btn--secondary q-btn--full">
-          {{ 'cart.drawer.open_full_bag' | t }}
-        </a>
       </div>
     </qirelia-cart>
   {%- endif -%}

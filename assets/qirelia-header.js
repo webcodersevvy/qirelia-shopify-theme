@@ -54,6 +54,10 @@
 
       this.bagTriggers.forEach((btn) => {
         btn.addEventListener('click', (e) => {
+          if (this.isCartPage()) {
+            e.preventDefault();
+            return;
+          }
           if (this.dataset.cartType === 'drawer' && this.bagDrawer) {
             e.preventDefault();
             this.toggleDrawer('bag');
@@ -121,6 +125,13 @@
       });
     }
 
+    isCartPage() {
+      if (this.dataset.isCartPage === 'true') return true;
+      const normalize = (p) => (p || '').replace(/\/+$/, '') || '/';
+      const cartPath = normalize(window.QireliaRoutes?.cartUrl || '/cart');
+      return normalize(window.location.pathname) === cartPath;
+    }
+
     getActiveDrawerEl() {
       return [this.megaDrawer, this.bagDrawer, this.mobileDrawer].find(
         (d) => d && d.dataset.drawer === this.activeDrawer
@@ -147,11 +158,13 @@
     }
 
     toggleDrawer(name) {
+      if (name === 'bag' && this.isCartPage()) return;
       if (this.activeDrawer === name) this.closeAll();
       else this.openDrawer(name);
     }
 
     openDrawer(name, { moveFocus = true } = {}) {
+      if (name === 'bag' && this.isCartPage()) return;
       if (!this.activeDrawer) {
         this.lastFocused = document.activeElement;
       }
